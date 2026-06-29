@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1DGT — Build. Code. Create.</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #f5f3ff;
+    color: #0f0e1a;
+    overflow-x: hidden;
+  }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    background: linear-gradient(160deg, #0f0e1a 0%, #1a1a3e 40%, #2d1b69 70%, #4a1a7a 100%);
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(99,102,241,0.15) 0%, transparent 60%),
+      radial-gradient(circle at 80% 70%, rgba(168,85,247,0.12) 0%, transparent 60%),
+      radial-gradient(circle at 50% 50%, rgba(59,130,246,0.06) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 900px; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    padding: 0.5rem 1.4rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: #a5b4fc;
+    border: 1px solid rgba(255,255,255,0.08);
+    letter-spacing: 1px;
+  }
+  .hero-badge span { color: #fff; }
+
+  .hero h1 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 900;
+    font-size: clamp(3rem, 9vw, 6rem);
+    line-height: 1.05;
+    color: #fff;
+    margin-bottom: 0.3rem;
+    letter-spacing: -2px;
+  }
+  .hero h1 .pop {
+    background: linear-gradient(135deg, #818cf8, #a78bfa, #f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-tagline {
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.7);
+    max-width: 680px;
+    margin: 0.8rem auto 2rem;
+    line-height: 1.7;
+    font-weight: 400;
+  }
+  .hero-tagline strong { color: rgba(255,255,255,0.9); }
+
+  .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  .hero-btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: linear-gradient(135deg, #818cf8, #a78bfa);
+    color: #fff;
+    border: none;
+    padding: 1rem 2.5rem; border-radius: 50px;
+    font-size: 1.05rem; font-weight: 700;
+    cursor: pointer; text-decoration: none;
+    transition: 0.25s;
+    box-shadow: 0 4px 30px rgba(129,140,248,0.3);
+    font-family: 'Inter', sans-serif;
+  }
+  .hero-btn:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 8px 50px rgba(129,140,248,0.4); }
+
+  .hero-btn-outline {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(255,255,255,0.06);
+    color: #c4b5fd;
+    border: 2px solid rgba(255,255,255,0.1);
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.25s;
+    font-family: 'Inter', sans-serif;
+  }
+  .hero-btn-outline:hover { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); transform: translateY(-4px); }
+
+  .scroll-indicator {
+    position: absolute; bottom: 2rem; left: 50%;
+    transform: translateX(-50%);
+    animation: bounce 2s infinite;
+    color: rgba(255,255,255,0.3);
+    display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+    font-size: 0.75rem;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(12px); } }
+
+  .section {
+    padding: 5rem 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-sm {
+    padding: 4rem 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .section-title {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+    text-align: center;
+    color: #0f0e1a;
+    letter-spacing: -1px;
+  }
+  .section-title .hl {
+    background: linear-gradient(135deg, #818cf8, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .section-sub {
+    text-align: center;
+    color: #6b7280;
+    max-width: 600px;
+    margin: 0 auto 3rem;
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+
+  .section-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(129,140,248,0.15), transparent);
+  }
+
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  .topic-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid rgba(129,140,248,0.06);
+    box-shadow: 0 4px 30px rgba(15,14,26,0.03);
+    transition: 0.3s;
+    text-align: left;
+  }
+  .topic-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 50px rgba(15,14,26,0.06);
+    border-color: rgba(129,140,248,0.15);
+  }
+  .topic-icon {
+    font-size: 2.2rem;
+    margin-bottom: 0.8rem;
+  }
+  .topic-card h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #0f0e1a;
+    margin-bottom: 0.3rem;
+  }
+  .topic-card .tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.2rem 0.7rem;
+    border-radius: 50px;
+    margin-bottom: 0.6rem;
+  }
+  .tag-internal { background: #dbeafe; color: #1d4ed8; }
+  .tag-external { background: #fce7f3; color: #db2777; }
+  .topic-card p {
+    font-size: 0.9rem;
+    color: #6b7280;
+    line-height: 1.6;
+  }
+  .topic-card ul {
+    list-style: none;
+    margin-top: 0.6rem;
+  }
+  .topic-card ul li {
+    font-size: 0.82rem;
+    color: #6b7280;
+    padding: 0.2rem 0;
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.5;
+  }
+  .topic-card ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6rem;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a78bfa;
+  }
+
+  /* === INTERACTIVE TUTORIAL === */
+  .tut-panel {
+    background: #0f0e1a;
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .tut-panel h3 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 0.2rem;
+  }
+  .tut-panel .tut-sub {
+    font-size: 0.82rem;
+    color: #6b7280;
+    margin-bottom: 1.2rem;
+  }
+  .step-dots {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 1.2rem;
+  }
+  .step-dot {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    background: rgba(255,255,255,0.06);
+    color: #6b7280;
+    border: 2px solid rgba(255,255,255,0.06);
+    cursor: default;
+    transition: 0.2s;
+  }
+  .step-dot.active { background: #818cf8; border-color: #818cf8; color: #fff; box-shadow: 0 0 20px rgba(129,140,248,0.3); }
+  .step-dot.done { background: #065f46; border-color: #10b981; color: #10b981; }
+  .tut-step-title { font-size: 0.95rem; font-weight: 700; color: #c4b5fd; margin-bottom: 0.5rem; }
+  .tut-desc { font-size: 0.82rem; color: #9ca3af; line-height: 1.6; margin-bottom: 1rem; }
+  .tut-desc code {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+    background: rgba(255,255,255,0.08); padding: 0.1rem 0.4rem;
+    border-radius: 4px; color: #c084fc;
+  }
+  .tut-editor {
+    background: #0a0914;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 0.7rem;
+  }
+  .tut-editor .bar {
+    display: flex; align-items: center; gap: 0.4rem;
+    padding: 0.3rem 0.8rem;
+    background: #141329;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 0.65rem;
+    color: #6b7280;
+    font-weight: 600;
+  }
+  .tut-editor .bar .bd { width: 7px; height: 7px; border-radius: 50%; }
+  .tut-editor .bar .bd1 { background: #ef4444; }
+  .tut-editor .bar .bd2 { background: #eab308; }
+  .tut-editor .bar .bd3 { background: #22c55e; }
+  .tut-editor textarea {
+    width: 100%;
+    min-height: 100px;
+    background: #0a0914;
+    border: none;
+    padding: 0.7rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: #e2e8f0;
+    resize: vertical;
+    outline: none;
+    line-height: 1.5;
+    tab-size: 2;
+  }
+  .tut-editor textarea::placeholder { color: #4b5563; }
+  .tut-actions { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.7rem; flex-wrap: wrap; }
+  .btn-tut {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    background: linear-gradient(135deg, #818cf8, #a78bfa);
+    color: #fff; border: none;
+    padding: 0.45rem 1.1rem;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: 0.2s;
+    box-shadow: 0 4px 15px rgba(129,140,248,0.2);
+  }
+  .btn-tut:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(129,140,248,0.3); }
+  .btn-tut-outline {
+    background: rgba(255,255,255,0.06);
+    color: #e2e8f0;
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 0.45rem 1.1rem;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: 0.2s;
+  }
+  .btn-tut-outline:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.15); }
+  .btn-tut-outline:disabled { opacity: 0.3; cursor: not-allowed; }
+  .tut-output {
+    background: #0a0914;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 0.7rem;
+    min-height: 50px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: #34d399;
+    white-space: pre-wrap;
+  }
+  .tut-output .dim { color: #6b7280; }
+  .tut-hint {
+    background: rgba(251,191,36,0.06);
+    border: 1px solid rgba(251,191,36,0.15);
+    border-radius: 8px;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.78rem;
+    color: #fbbf24;
+    line-height: 1.5;
+    margin-top: 0.4rem;
+    display: none;
+  }
+  .tut-hint.visible { display: block; }
+  .tut-prompt {
+    margin-top: 0.5rem;
+    background: #0a0914;
+    border: 1px solid rgba(16,185,129,0.15);
+    border-radius: 10px;
+    padding: 0.6rem 0.7rem;
+  }
+  .tut-prompt-label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: #6b7280;
+    margin-bottom: 0.3rem;
+  }
+  .tut-prompt-input {
+    width: 100%;
+    background: #141329;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #e2e8f0;
+    padding: 0.4rem 0.6rem;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .tut-prompt-input:focus { border-color: #818cf8; }
+  .tut-hint code {
+    font-family: 'JetBrains Mono', monospace;
+    background: rgba(255,255,255,0.06);
+    padding: 0.05rem 0.3rem;
+    border-radius: 3px;
+    color: #c084fc;
+    font-size: 0.75rem;
+  }
+
+  .hci-panel {
+    background: #141329;
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .hci-panel h3 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 0.2rem;
+  }
+  .hci-panel .hci-sub {
+    font-size: 0.82rem;
+    color: #6b7280;
+    margin-bottom: 1rem;
+  }
+  .hci-card {
+    background: #1a1a3e;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 0.8rem;
+    transition: 0.2s;
+  }
+  .hci-card:hover { border-color: rgba(16,185,129,0.15); }
+  .hci-card .hci-tag {
+    display: inline-block;
+    font-size: 0.55rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.12rem 0.45rem;
+    border-radius: 50px;
+    background: rgba(16,185,129,0.1);
+    color: #10b981;
+    margin-bottom: 0.3rem;
+  }
+  .hci-card h4 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.2rem;
+  }
+  .hci-card p {
+    font-size: 0.78rem;
+    color: #9ca3af;
+    line-height: 1.5;
+  }
+  .hci-card p code {
+    background: rgba(255,255,255,0.06);
+    padding: 0.05rem 0.3rem;
+    border-radius: 3px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: #c084fc;
+  }
+  .hci-card .hci-ex {
+    margin-top: 0.4rem;
+    padding: 0.5rem 0.7rem;
+    background: rgba(0,0,0,0.2);
+    border-radius: 6px;
+    font-size: 0.75rem;
+    color: #9ca3af;
+    line-height: 1.4;
+    border-left: 3px solid rgba(16,185,129,0.3);
+  }
+  .hci-card .hci-ex strong { color: #e2e8f0; }
+
+
+
+  .cta-section {
+    text-align: center;
+    padding: 5rem 1.5rem;
+    background: linear-gradient(160deg, #0f0e1a 0%, #1a1a3e 40%, #2d1b69 70%, #4a1a7a 100%);
+    color: #fff;
+  }
+  .cta-section h2 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    margin-bottom: 1rem;
+    letter-spacing: -1px;
+  }
+  .cta-section p {
+    opacity: 0.7;
+    max-width: 550px;
+    margin: 0 auto 2rem;
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+  .cta-btn {
+    background: linear-gradient(135deg, #818cf8, #a78bfa);
+    color: #fff;
+    border: none;
+    padding: 1rem 3rem;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: 0.25s;
+    box-shadow: 0 4px 30px rgba(129,140,248,0.3);
+  }
+  .cta-btn:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 8px 50px rgba(129,140,248,0.4); }
+
+  .footer {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    background: #0f0e1a;
+    color: rgba(255,255,255,0.3);
+    font-size: 0.85rem;
+  }
+  .footer strong { color: rgba(255,255,255,0.6); }
+
+  .topics-footer {
+    margin-top: 2rem;
+    padding: 1.5rem 2rem;
+    background: #fff;
+    border-radius: 20px;
+    border: 1px solid rgba(129,140,248,0.06);
+    box-shadow: 0 4px 30px rgba(15,14,26,0.03);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.92rem;
+    color: #4b5563;
+    line-height: 1.6;
+  }
+  .topics-footer .tf-icon { font-size: 2rem; flex-shrink: 0; }
+  .topics-footer strong { color: #0f0e1a; }
+
+  .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  .confetti-container { position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden; }
+  .confetti-piece { position: absolute; width: 10px; height: 10px; top: -10px; animation: confettiFall linear forwards; }
+  @keyframes confettiFall { to { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
+  @keyframes hcSpin { to { transform: rotate(360deg); } }
+
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 10000;
+    background: rgba(15,14,26,0.6);
+    backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal-box {
+    background: #fff;
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    max-width: 440px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+  }
+  .modal-overlay.open .modal-box { transform: scale(1); }
+  .modal-icon { font-size: 3.5rem; margin-bottom: 0.8rem; }
+  .modal-box h3 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #0f0e1a;
+    margin-bottom: 0.5rem;
+  }
+  .modal-box p {
+    color: #6b7280;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+  .modal-btn {
+    background: linear-gradient(135deg, #818cf8, #a78bfa);
+    color: #fff; border: none;
+    padding: 0.8rem 2.5rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 4px 20px rgba(129,140,248,0.2);
+    font-family: 'Inter', sans-serif;
+  }
+  .modal-btn:hover { transform: translateY(-3px); box-shadow: 0 6px 30px rgba(129,140,248,0.3); }
+
+  /* === INTERACTIVE HCI GALLERY === */
+  .hc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+  }
+  .hc-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 1.4rem;
+    border: 1px solid rgba(129,140,248,0.08);
+    box-shadow: 0 2px 16px rgba(15,14,26,0.03);
+    transition: 0.25s;
+    display: flex;
+    flex-direction: column;
+  }
+  .hc-card:hover { box-shadow: 0 6px 30px rgba(15,14,26,0.06); }
+  .hc-head {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 0.5rem;
+  }
+  .hc-num {
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, #818cf8, #a78bfa);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .hc-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0f0e1a;
+    line-height: 1.2;
+  }
+  .hc-desc {
+    font-size: 0.78rem;
+    color: #6b7280;
+    line-height: 1.5;
+    margin-bottom: 0.8rem;
+  }
+  .hc-demo {
+    margin-top: auto;
+    background: #f9f8ff;
+    border-radius: 10px;
+    padding: 0.8rem;
+    border: 1px solid rgba(129,140,248,0.06);
+    min-height: 70px;
+  }
+  .hc-btn {
+    background: linear-gradient(135deg, #818cf8, #a78bfa);
+    color: #fff; border: none;
+    padding: 0.35rem 0.9rem;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: 0.2s;
+  }
+  .hc-btn:hover { transform: translateY(-1px); box-shadow: 0 2px 12px rgba(129,140,248,0.3); }
+  .hc-btn-sm {
+    background: transparent;
+    color: #ef4444; border: 1px solid rgba(239,68,68,0.2);
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .hc-btn-sm:hover { background: rgba(239,68,68,0.06); }
+  .hc-btn-xs {
+    background: rgba(129,140,248,0.1);
+    color: #6366f1; border: none;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.65rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: 0.2s;
+  }
+  .hc-btn-xs:hover { background: rgba(129,140,248,0.2); }
+  .hc-progress-track {
+    width: 100%;
+    height: 8px;
+    background: rgba(129,140,248,0.1);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .hc-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #818cf8, #a78bfa);
+    border-radius: 99px;
+    transition: width 0.15s linear;
+  }
+  .hc-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.3rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    color: #374151;
+    background: #fff;
+    border: 1px solid rgba(129,140,248,0.06);
+    margin-bottom: 0.3rem;
+  }
+  .hc-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #6b7280;
+  }
+  .hc-toggle input { display: none; }
+  .hc-toggle-slider {
+    width: 36px; height: 20px;
+    background: #d1d5db;
+    border-radius: 99px;
+    position: relative;
+    transition: 0.2s;
+  }
+  .hc-toggle-slider::after {
+    content: '';
+    position: absolute;
+    width: 16px; height: 16px;
+    background: #fff;
+    border-radius: 50%;
+    top: 2px; left: 2px;
+    transition: 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+  .hc-toggle input:checked + .hc-toggle-slider { background: #818cf8; }
+  .hc-toggle input:checked + .hc-toggle-slider::after { left: 18px; }
+  .hc-inp {
+    background: #fff;
+    border: 1px solid rgba(129,140,248,0.15);
+    padding: 0.35rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    width: 100%;
+    color: #374151;
+    transition: 0.2s;
+  }
+  .hc-inp:focus { border-color: #818cf8; box-shadow: 0 0 0 3px rgba(129,140,248,0.1); }
+  .hc-inp-sm { max-width: 200px; }
+  .hc-status {
+    font-size: 0.7rem;
+    color: #6b7280;
+    margin-top: 0.3rem;
+  }
+  .hc-status-ok { color: #10b981; }
+  .hc-status-err { color: #ef4444; }
+  .hc-flex { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  .hc-spinner { width: 20px; height: 20px; border: 2px solid #e5e7eb; border-top-color: #818cf8; border-radius: 50%; animation: hcSpin 0.6s linear infinite; display: inline-block; }
+  .hc-examples {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .hc-example {
+    background: #fff;
+    border: 1px solid rgba(129,140,248,0.06);
+    border-radius: 8px;
+    padding: 0.5rem 0.6rem;
+  }
+  .hc-example-label {
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #818cf8;
+    margin-bottom: 0.3rem;
+    display: block;
+  }
+  .hc-trash-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+  .hc-file {
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    border: 2px dashed #c7d2fe;
+    font-size: 0.72rem;
+    cursor: pointer;
+    transition: 0.2s;
+    user-select: none;
+    color: #6366f1;
+  }
+  .hc-file:hover { border-color: #818cf8; background: rgba(129,140,248,0.04); }
+  .hc-file.deleted { opacity: 0.3; pointer-events: none; text-decoration: line-through; }
+  .hc-trash {
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    border: 2px solid rgba(239,68,68,0.2);
+    font-size: 0.72rem;
+    color: #ef4444;
+    min-width: 55px;
+    text-align: center;
+    transition: 0.2s;
+  }
+  .hc-trash.has-file { border-color: #ef4444; background: rgba(239,68,68,0.04); }
+  .hc-prod-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.3rem;
+    margin-bottom: 0.4rem;
+  }
+  .hc-prod {
+    text-align: center;
+    padding: 0.4rem 0.2rem;
+    border-radius: 6px;
+    background: #fff;
+    border: 1px solid rgba(129,140,248,0.08);
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: 0.2s;
+    color: #374151;
+  }
+  .hc-prod:hover { border-color: #818cf8; background: rgba(129,140,248,0.04); }
+  .hc-prod .hc-prod-name { font-weight: 700; font-size: 0.85rem; display: block; }
+  .hc-recent {
+    font-size: 0.7rem;
+    color: #6b7280;
+    padding: 0.3rem 0.4rem;
+    border-radius: 4px;
+    background: rgba(129,140,248,0.04);
+    min-height: 1.5rem;
+  }
+  .hc-recent strong { color: #374151; }
+  .hc-clutter {
+    transition: 0.3s;
+    border-radius: 6px;
+    padding: 0.5rem;
+    font-size: 0.72rem;
+  }
+  .hc-clutter.cluttered {
+    background: #fef2f2;
+    border: 2px solid #fecaca;
+  }
+  .hc-clutter.cluttered * { color: #991b1b !important; }
+  .hc-clutter.clean {
+    background: #f0fdf4;
+    border: 2px solid #bbf7d0;
+  }
+  .hc-clutter.clean * { color: #166534 !important; }
+  .hc-card-hl {
+    display: block;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 0.3rem;
+  }
+  .hc-card-sub {
+    font-size: 0.68rem;
+    color: #6b7280;
+    line-height: 1.4;
+  }
+  .hc-faq-item {
+    border-bottom: 1px solid rgba(129,140,248,0.06);
+    padding: 0.3rem 0;
+  }
+  .hc-faq-q {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #374151;
+    cursor: pointer;
+    padding: 0.2rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .hc-faq-q:hover { color: #6366f1; }
+  .hc-faq-a {
+    font-size: 0.7rem;
+    color: #6b7280;
+    line-height: 1.4;
+    padding: 0 0 0.3rem 0;
+    display: none;
+  }
+  .hc-faq-a.open { display: block; }
+  .hc-arrow { transition: 0.2s; font-size: 0.6rem; }
+  .hc-arrow.open { transform: rotate(180deg); }
+  .hc-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+  @media (max-width: 900px) {
+    .section { padding: 3.5rem 1.2rem; }
+    .section-sm { padding: 3rem 1.2rem; }
+    .topic-grid { grid-template-columns: repeat(2, 1fr); }
+    .hc-prod-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-tagline { font-size: 1rem; }
+  }
+  @media (max-width: 700px) {
+    .section { padding: 3rem 1rem; }
+    .section-sm { padding: 2.5rem 1rem; }
+    .topic-grid { grid-template-columns: 1fr; }
+    .hc-grid { grid-template-columns: 1fr; }
+    .hc-prod-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero h1 { font-size: clamp(2.4rem, 10vw, 3.6rem); }
+    .hero-tagline { font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .hero-actions { flex-direction: column; align-items: center; }
+    .hero-btn, .hero-btn-outline { width: 100%; max-width: 320px; justify-content: center; padding: 0.9rem 1.5rem; font-size: 0.95rem; }
+    .hero-badge { font-size: 0.7rem; padding: 0.4rem 1rem; }
+    .topics-footer { flex-direction: column; text-align: center; padding: 1.2rem 1rem; }
+    .topics-footer .tf-icon { font-size: 1.6rem; }
+    .tut-panel { padding: 1.2rem; }
+    .tut-panel h3 { font-size: 0.95rem; }
+    .tut-editor textarea { min-height: 80px; }
+    .hc-card { padding: 1rem; }
+    .hc-demo { padding: 0.6rem; }
+    .cta-section { padding: 3rem 1rem; }
+    .cta-btn { padding: 0.8rem 2rem; font-size: 0.95rem; }
+    .modal-box { padding: 2rem 1.2rem; }
+    .step-dots { flex-wrap: wrap; }
+  }
+  @media (max-width: 480px) {
+    .section { padding: 2.5rem 0.8rem; }
+    .hero { padding: 1.5rem 1rem; }
+    .hero h1 { font-size: clamp(2rem, 12vw, 2.8rem); }
+    .hero-tagline { font-size: 0.88rem; }
+    .hero-btn, .hero-btn-outline { max-width: 100%; padding: 0.8rem 1.2rem; font-size: 0.88rem; }
+    .section-title { font-size: clamp(1.6rem, 6vw, 2.2rem); }
+    .section-sub { font-size: 0.9rem; margin-bottom: 2rem; }
+    .topic-card { padding: 1.2rem; }
+    .topic-card h3 { font-size: 1rem; }
+    .topic-card p { font-size: 0.82rem; }
+    .topic-grid { gap: 0.7rem; }
+    .hc-grid { gap: 0.8rem; }
+    .hc-card { padding: 0.8rem; }
+    .hc-name { font-size: 0.85rem; }
+    .hc-desc { font-size: 0.72rem; }
+    .hc-demo { padding: 0.5rem; }
+    .hc-head { gap: 0.5rem; }
+    .hc-num { width: 26px; height: 26px; font-size: 0.7rem; }
+    .tut-panel { padding: 1rem; border-radius: 14px; }
+    .tut-panel h3 { font-size: 0.9rem; }
+    .tut-sub { font-size: 0.75rem; }
+    .tut-desc { font-size: 0.75rem; }
+    .tut-editor textarea { min-height: 70px; font-size: 0.72rem; padding: 0.5rem; }
+    .tut-output { font-size: 0.72rem; padding: 0.5rem; }
+    .btn-tut, .btn-tut-outline { font-size: 0.7rem; padding: 0.35rem 0.9rem; }
+    .cta-section h2 { font-size: clamp(1.6rem, 6vw, 2rem); }
+    .cta-section p { font-size: 0.9rem; }
+    .cta-btn { padding: 0.7rem 1.5rem; font-size: 0.88rem; }
+    .footer { font-size: 0.75rem; padding: 1.5rem 1rem; }
+    .modal-box { padding: 1.5rem 1rem; }
+    .modal-box h3 { font-size: 1.1rem; }
+    .modal-box p { font-size: 0.85rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-content">
+    <div class="hero-badge">&#9733; NPGHS &bull; NCEA Level 1 <span>Digital Technologies</span></div>
+    <h1>Build. Code. <span class="pop">Create.</span></h1>
+    <p class="hero-tagline">Stop using technology and start <strong>creating it</strong> — code with Python, build real websites, publish online, and learn how great interfaces are designed.</p>
+    <div class="hero-actions">
+      <a href="#topics" class="hero-btn-outline"> What You'll Build</a>
+      <a href="#tutorial" class="hero-btn">&#9654; Try Python Now</a>
+    </div>
+  </div>
+  <a href="#topics" class="scroll-indicator">
+    <span>Scroll</span>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- TOPICS -->
+<section class="section fade-in" id="topics">
+  <h2 class="section-title">What You'll <span class="hl">Build</span></h2>
+  <p class="section-sub">Four core standards. Real projects. Skills that work in the real world.</p>
+  <div class="topic-grid">
+    <div class="topic-card">
+      <div class="topic-icon">&#129302;</div>
+      <span class="tag tag-internal">Internal &mdash; 5 credits</span>
+      <h3>Code with Python</h3>
+      <p>Build a functional program from scratch using Grok Learning &mdash; the industry-standard Python platform. You'll learn variables, loops, conditionals, functions, and how to make your code actually <strong>do stuff</strong>.</p>
+      <ul>
+        <li>Quizzes, escape rooms, and coding challenges</li>
+        <li>Trace through code like a real developer</li>
+        <li>NCEA Standard 92004 &mdash; assessed in class</li>
+      </ul>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">&#127760;</div>
+      <span class="tag tag-internal">Internal &mdash; 5 credits</span>
+      <h3>Build &amp; Publish a Website</h3>
+      <p>Design and develop a website from scratch using HTML and CSS. Then bring it to life by publishing online with <strong>GitHub Pages</strong>. Learn the same workflow professional developers use.</p>
+      <ul>
+        <li>HTML &amp; CSS &mdash; the building blocks of the web</li>
+        <li>Version control with GitHub</li>
+        <li>Publish your site live on the internet</li>
+        <li>Agile project management &mdash; plan, sprint, test, refine</li>
+      </ul>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">&#128221;</div>
+      <span class="tag tag-external">External &mdash; 5 credits</span>
+      <h3>Design a Digital Outcome</h3>
+      <p>Plan and design a website or app for a real purpose and audience. You'll produce your design in class, then the exam paper asks you to talk through your design decisions.</p>
+      <ul>
+        <li>Define the purpose, audience, and key requirements</li>
+        <li>Create wireframes, prototypes, and design documentation</li>
+        <li>Explain and justify your design choices</li>
+        <li>NCEA Standard 92007 &mdash; design done in class, exam at end of year</li>
+      </ul>
+    </div>
+    <div class="topic-card">
+      <div class="topic-icon">&#128083;</div>
+      <span class="tag tag-external">External &mdash; 5 credits</span>
+      <h3>Usability &amp; HCI</h3>
+      <p><strong>Human-Computer Interaction</strong> — learn how to evaluate interfaces using Nielsen's heuristics and Mātāpono Māori principles. This is the theory that backs up your design work.</p>
+      <ul>
+        <li>Nielsen's 10 Usability Heuristics</li>
+        <li>Mātāpono Māori design principles</li>
+        <li>Evaluate interfaces with evidence-based judgments</li>
+        <li>NCEA Standard 92006 &mdash; external exam</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="topics-footer">
+    <div class="tf-icon">&#128640;</div>
+    <div>
+      <strong>From idea to outcome.</strong> Plan it, design it, build it, test it, publish it.
+      You won't just understand digital tech — you'll <strong>create it</strong>.
+      Projects evolve with new tools and trends, so what you learn is always current.
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- INTERACTIVE TUTORIAL: Python -->
+<section class="section fade-in" id="tutorial">
+  <h2 class="section-title">Try It: <span class="hl">Python</span></h2>
+  <p class="section-sub">Write real Python code in your browser. No install needed — just type and run.</p>
+
+  <div class="tut-panel" style="max-width:760px;margin:0 auto;">
+    <h3>&#128187; Python: Input &amp; Output</h3>
+    <p class="tut-sub">Three steps. You'll write real Python code — right here, right now.</p>
+
+    <div class="step-dots" id="stepDots">
+      <div class="step-dot active" data-idx="0">1</div>
+      <div class="step-dot" data-idx="1">2</div>
+      <div class="step-dot" data-idx="2">3</div>
+    </div>
+
+    <div class="tut-step-title" id="tutTitle">Step 1: Print Your Name</div>
+    <div class="tut-desc" id="tutDesc">
+      Use Python's built-in <code>print()</code> function to display text on the screen. Whatever you put between the parentheses — and inside quotes — gets printed out.
+      <br><br>
+      <strong>Try it:</strong> Type <code>print("Your Name")</code> with your own name, then click <strong>Run</strong>.
+    </div>
+
+    <div class="tut-editor">
+      <div class="bar">
+        <span class="bd bd1"></span><span class="bd bd2"></span><span class="bd bd3"></span>
+        main.py
+      </div>
+      <textarea id="codeInput" spellcheck="false" placeholder='e.g. print("Your Name")'></textarea>
+    </div>
+
+    <div class="tut-actions">
+      <button class="btn-tut" id="runBtn">&#9654; Run</button>
+      <button class="btn-tut-outline" id="nextBtn" disabled>Next &rarr;</button>
+      <button class="btn-tut-outline" id="hintBtn" style="margin-left:auto;font-size:0.7rem;padding:0.35rem 0.8rem;">&#128161; Hint</button>
+    </div>
+
+    <div class="tut-hint" id="hintBox"></div>
+    <div class="tut-output" id="outputBox"><span class="dim">&#9654; Click Run to see your output here.</span></div>
+    <div class="tut-prompt" id="promptArea" style="display:none;">
+      <span class="tut-prompt-label" id="promptLabel"></span>
+      <input class="tut-prompt-input" id="promptField" placeholder="Type your answer..." autofocus>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- INTERACTIVE HCI HEURISTICS -->
+<section class="section fade-in" id="heuristics">
+  <h2 class="section-title"><span class="hl">Usability Heuristics</span></h2>
+  <p class="section-sub" style="max-width:700px;">'Rules of thumb' for measuring interface effectiveness — each heuristic has live examples to play with. These are a few common ones we use in User Interface design.</p>
+  <div class="hc-grid" id="hcGrid"></div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CTA -->
+<section class="cta-section fade-in">
+  <h2> Ready to Build Something Real?</h2>
+  <p>Python, web development, HCI design, GitHub, project management — this is the subject where you actually make things. For real. On the internet.</p>
+  <button class="cta-btn" onclick="openModal()">&#127775; I Want In!</button>
+  <p style="margin-top:2rem;opacity:0.4;font-size:0.85rem;">NPGHS &bull; NCEA Level 1 &bull; 1 Digital Technologies</p>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <div class="modal-icon">&#128640;</div>
+    <h3>This sounds like you?</h3>
+    <p>Pick <strong>1 Digital Technologies</strong> in your options! You'll code in Python, build and publish a website, and learn how great design really works. See you there!</p>
+    <button class="modal-btn" onclick="closeModal()">Let's go! &#128170;</button>
+  </div>
+</div>
+
+<div class="footer">
+  <strong>1 Digital Technologies</strong> &bull; New Plymouth Girls' High School
+</div>
+
+<script>
+function openModal() {
+  document.getElementById('modal').classList.add('open');
+  confetti();
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+
+const observer = new IntersectionObserver(e => {
+  e.forEach(x => { if (x.isIntersecting) x.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+function confetti() {
+  const c = document.createElement('div'); c.className = 'confetti-container';
+  document.body.appendChild(c);
+  const colors = ['#818cf8','#a78bfa','#f472b6','#34d399','#60a5fa','#fbbf24','#c084fc'];
+  for (let i = 0; i < 100; i++) {
+    const p = document.createElement('div'); p.className = 'confetti-piece';
+    p.style.left = Math.random()*100+'%';
+    p.style.background = colors[Math.floor(Math.random()*colors.length)];
+    p.style.width = (Math.random()*8+5)+'px'; p.style.height = (Math.random()*8+5)+'px';
+    p.style.borderRadius = Math.random()>0.5?'50%':'0';
+    p.style.animationDuration = (Math.random()*2+1.5)+'s';
+    p.style.animationDelay = (Math.random()*0.5)+'s';
+    c.appendChild(p);
+  }
+  setTimeout(() => c.remove(), 4000);
+}
+
+// ===== TUTORIAL DATA =====
+var steps = [
+  {
+    title: 'Step 1: Print Your Name',
+    desc: 'Use Python\'s <code>print()</code> function to display text. Whatever is between the parentheses — inside quotes — gets printed out.<br><br><strong>Try it:</strong> Type <code>print("Your Name")</code> with your own name, then click <strong>Run</strong>.',
+    hint: 'Type: <code>print("Your Name")</code> — replace "Your Name" with your actual name, keeping the quotes.',
+    check: function(code) {
+      var t = code.trim();
+      if (!t.startsWith('print(')) return { pass: false };
+      if (!t.includes('"') && !t.includes("'")) return { pass: false };
+      if (t === 'print()') return { pass: false };
+      return { pass: true };
+    },
+    getPrompts: function() { return []; },
+    run: function(code, answers) {
+      var m = code.match(/print\s*\(\s*["']([^"']+)["']\s*\)/);
+      return '> ' + (m ? m[1] : 'Hello, Python coder!');
+    }
+  },
+  {
+    title: 'Step 2: Ask for Their Age',
+    desc: 'Use <code>input()</code> to ask the user a question. The program waits for them to type and press Enter. The value gets <strong>returned</strong> and you store it in a <strong>variable</strong>.<br><br><strong>Try it:</strong> <code>age = input("How old are you? ")</code> then <code>print(age)</code>.',
+    hint: 'Two lines:<br><code>age = input("How old are you? ")</code><br><code>print(age)</code>',
+    check: function(code) {
+      var lines = code.trim().split('\n').filter(function(l) { return l.trim(); });
+      if (lines.length < 2) return { pass: false };
+      if (!code.includes('input(') || !code.includes('print(')) return { pass: false };
+      return { pass: true };
+    },
+    getPrompts: function(code) {
+      var prompts = [], regex = /input\s*\(\s*["']([^"']*)["']?\s*\)/g, m;
+      while ((m = regex.exec(code)) !== null) prompts.push(m[1] || '');
+      return prompts.length ? prompts : ['Enter value: '];
+    },
+    run: function(code, answers) {
+      var val = answers && answers[0] ? answers[0] : '?';
+      return '> ' + val;
+    }
+  },
+  {
+    title: 'Step 3: Print Name & Age Together',
+    desc: 'Combine everything. Use a <strong>variable</strong> for name, ask for age, and print a sentence with an <strong>f-string</strong> — embed variables with <code>{}</code>.<br><br><strong>Try it:</strong><br><code>name = input("Name: ")</code><br><code>age = input("Age: ")</code><br><code>print(f"Hi {name}, you are {age}!")</code>',
+    hint: 'Three lines:<br><code>name = input("Name: ")</code><br><code>age = input("Age: ")</code><br><code>print(f"Hi {name}, you are {age}!")</code>',
+    check: function(code) {
+      var lines = code.trim().split('\n').filter(function(l) { return l.trim(); });
+      if (lines.length < 3) return { pass: false };
+      if (!code.includes('input(') || !code.includes('print(')) return { pass: false };
+      return { pass: true };
+    },
+    getPrompts: function(code) {
+      var prompts = [], regex = /input\s*\(\s*["']([^"']*)["']?\s*\)/g, m;
+      while ((m = regex.exec(code)) !== null) prompts.push(m[1] || '');
+      return prompts.length ? prompts : ['Name: ', 'Age: '];
+    },
+    run: function(code, answers) {
+      var name = answers && answers[0] ? answers[0] : 'You';
+      var age = answers && answers[1] ? answers[1] : '?';
+      return '> Name: ' + name + '\n> Age: ' + age + '\n> Hi ' + name + ', you are ' + age + ' years old!';
+    }
+  }
+];
+
+var currentStep = 0, pendingAnswers = [], promptIndex = 0, prompts = [];
+var codeInput = document.getElementById('codeInput');
+var outputBox = document.getElementById('outputBox');
+var runBtn = document.getElementById('runBtn');
+var nextBtn = document.getElementById('nextBtn');
+var hintBtn = document.getElementById('hintBtn');
+var hintBox = document.getElementById('hintBox');
+var tutTitle = document.getElementById('tutTitle');
+var tutDesc = document.getElementById('tutDesc');
+var stepDots = document.querySelectorAll('#stepDots .step-dot');
+
+function loadStep(idx) {
+  currentStep = idx;
+  var s = steps[idx];
+  tutTitle.textContent = s.title;
+  tutDesc.innerHTML = s.desc;
+  codeInput.value = '';
+  codeInput.style.display = '';
+  hintBox.classList.remove('visible');
+  nextBtn.disabled = true;
+  document.querySelector('.tut-editor').style.display = '';
+  document.querySelector('.tut-actions').style.display = '';
+  hintBox.style.display = '';
+
+  for (var i = 0; i < stepDots.length; i++) {
+    stepDots[i].classList.remove('active', 'done');
+    if (i === idx) stepDots[i].classList.add('active');
+    else if (i < idx) stepDots[i].classList.add('done');
+  }
+  hidePrompt();
+  showOutput('<span class="dim">&#9654; Click Run to see your output here.</span>');
+}
+
+function showOutput(html) {
+  outputBox.innerHTML = html;
+}
+
+function appendOutput(html) {
+  outputBox.innerHTML += html;
+}
+
+function showPromptInput(promptText) {
+  var safe = promptText.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  var area = document.getElementById('promptArea');
+  var label = document.getElementById('promptLabel');
+  var field = document.getElementById('promptField');
+  label.textContent = safe;
+  field.value = '';
+  area.style.display = 'block';
+  field.focus();
+  field.onkeydown = function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      submitPrompt(field.value);
+    }
+  };
+}
+
+function hidePrompt() {
+  var area = document.getElementById('promptArea');
+  if (area) area.style.display = 'none';
+}
+
+function submitPrompt(val) {
+  pendingAnswers.push(val);
+  var safeVal = val.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  appendOutput('<br><span class="dim">&gt; ' + safeVal + '</span>');
+  promptIndex++;
+  if (promptIndex < prompts.length) {
+    showPromptInput(prompts[promptIndex]);
+  } else {
+    hidePrompt();
+    var s = steps[currentStep];
+    var output = s.run(codeInput.value, pendingAnswers);
+    showOutput(output.replace(/\n/g, '<br>'));
+    var result = s.check(codeInput.value);
+    if (result.pass) nextBtn.disabled = false;
+  }
+}
+
+function runCode() {
+  var code = codeInput.value;
+  var s = steps[currentStep];
+  pendingAnswers = [];
+  promptIndex = 0;
+  prompts = s.getPrompts(code);
+  if (prompts.length > 0) {
+    showOutput('<span class="dim">&#9654; Program is waiting for your input below...</span>');
+    showPromptInput(prompts[0]);
+  } else {
+    var output = s.run(code, []);
+    showOutput(output.replace(/\n/g, '<br>'));
+    var result = s.check(code);
+    if (result.pass) nextBtn.disabled = false;
+  }
+}
+
+function nextStep() {
+  if (currentStep < steps.length - 1) {
+    loadStep(currentStep + 1);
+  } else {
+    tutTitle.innerHTML = '&#127881; You Did It!';
+    tutDesc.innerHTML = 'You just wrote a real Python program that:<br><br>'
+      + '1. Used <code>print()</code> to display output<br>'
+      + '2. Used <code>input()</code> to get data from the user<br>'
+      + '3. Stored values in <strong>variables</strong><br>'
+      + '4. Combined everything with an <strong>f-string</strong><br><br>'
+      + 'These are some of the exact skills for NCEA Standard <strong>92004</strong> (Python).';
+    hidePrompt();
+    document.querySelector('.tut-editor').style.display = 'none';
+    document.querySelector('.tut-actions').style.display = 'none';
+    hintBox.style.display = 'none';
+    showOutput('> Name: Alex\n> Age: 15\n> Hi Alex, you are 15 years old!\n\n\u2705 Program complete.'.replace(/\n/g, '<br>'));
+    nextBtn.disabled = true;
+  }
+}
+
+for (var i = 0; i < stepDots.length; i++) {
+  (function(idx) {
+    stepDots[i].addEventListener('click', function() {
+      if (idx <= currentStep) loadStep(idx);
+    });
+  })(i);
+}
+
+runBtn.addEventListener('click', runCode);
+codeInput.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' && e.shiftKey) { e.preventDefault(); runCode(); }
+});
+nextBtn.addEventListener('click', nextStep);
+hintBtn.addEventListener('click', function() {
+  hintBox.innerHTML = steps[currentStep].hint;
+  hintBox.classList.toggle('visible');
+});
+
+loadStep(0);
+
+// ===== INTERACTIVE HCI HEURISTICS GALLERY =====
+(function() {
+  var grid = document.getElementById('hcGrid');
+  if (!grid) return;
+
+  var heuristics = [
+    {
+      num: 1,
+      name: 'Visibility of system status',
+      desc: 'The system should always keep users informed about what is going on, through appropriate feedback within reasonable time.',
+      html: '<div class="hc-examples">' +
+        '<div class="hc-example"><span class="hc-example-label">Upload Progress</span><div class="hc-flex"><button class="hc-btn" id="h1e1b">Start</button><span class="hc-status" id="h1e1s">Ready</span></div><div class="hc-progress-track" style="margin-top:4px;"><div class="hc-progress-fill" id="h1e1f"></div></div></div>' +
+        '<div class="hc-example"><span class="hc-example-label">Like Button</span><div class="hc-flex"><button class="hc-btn-xs" id="h1e2b">♥ Like</button><span class="hc-status" id="h1e2c">0 likes</span></div></div>' +
+        '<div class="hc-example"><span class="hc-example-label">Loading State</span><div class="hc-flex"><label class="hc-toggle"><input type="checkbox" id="h1e3t"><span class="hc-toggle-slider"></span></label><span id="h1e3s">Show spinner</span></div><div id="h1e3sp" style="display:none;text-align:center;padding:0.4rem 0;"><div class="hc-spinner"></div><span style="font-size:0.7rem;color:#818cf8;margin-top:4px;display:block;">Loading...</span></div></div>' +
+        '</div>',
+      init: function(el) {
+        var btn = el.querySelector('#h1e1b'), fill = el.querySelector('#h1e1f'), st = el.querySelector('#h1e1s'), running = false;
+        btn.addEventListener('click', function() {
+          if (running) return; running = true; btn.disabled = true; st.textContent = 'Uploading...'; st.style.color = '#6366f1'; fill.style.width = '0%'; var w = 0;
+          var iv = setInterval(function() { w += Math.random() * 8 + 2; if (w >= 100) { w = 100; clearInterval(iv); st.textContent = 'Complete!'; st.className = 'hc-status hc-status-ok'; btn.disabled = false; running = false; setTimeout(function() { fill.style.width = '0%'; st.textContent = 'Ready'; st.className = 'hc-status'; }, 1800); } fill.style.width = w + '%'; }, 120);
+        });
+        var likeBtn = el.querySelector('#h1e2b'), likeC = el.querySelector('#h1e2c'), count = 0;
+        likeBtn.addEventListener('click', function() { count++; likeC.textContent = count + ' like' + (count !== 1 ? 's' : ''); likeC.className = 'hc-status hc-status-ok'; });
+        var tog = el.querySelector('#h1e3t'), spin = el.querySelector('#h1e3sp'), lbl = el.querySelector('#h1e3s');
+        tog.addEventListener('change', function() { spin.style.display = tog.checked ? 'block' : 'none'; lbl.textContent = tog.checked ? 'Hide spinner' : 'Show spinner'; });
+      }
+    },
+    {
+      num: 2,
+      name: 'Match between system and the real world',
+      desc: 'The system should speak the user\'s language, with words, phrases and concepts familiar to the user, rather than system-oriented terms.',
+      html: '<div class="hc-examples">' +
+        '<div class="hc-example"><span class="hc-example-label">Delete to Trash</span><div class="hc-trash-area" style="padding:0;"><div class="hc-file" id="h2e1f">📄 Report.pdf</div><span style="font-size:0.8rem;color:#9ca3af;">→</span><div class="hc-trash" id="h2e1t">🗑️</div></div><div class="hc-status" id="h2e1m" style="text-align:center;">Click file to delete</div></div>' +
+        '<div class="hc-example"><span class="hc-example-label">Shopping Cart</span><div class="hc-flex"><button class="hc-btn-xs" id="h2e2b">+ Add to Cart</button><span id="h2e2c" style="font-size:0.75rem;color:#6b7280;">🛒 0 items</span></div></div>' +
+        '<div class="hc-example"><span class="hc-example-label">Search Icon</span><div class="hc-flex"><button class="hc-btn-xs" id="h2e3b">🔍 Search</button><span class="hc-status" id="h2e3s">Click to search</span></div></div>' +
+        '</div>',
+      init: function(el) {
+        var file = el.querySelector('#h2e1f'), trash = el.querySelector('#h2e1t'), msg = el.querySelector('#h2e1m'), del = false;
+        file.addEventListener('click', function() {
+          if (del) return; del = true; file.classList.add('deleted'); trash.classList.add('has-file');
+          msg.textContent = '✅ Moved to trash'; msg.className = 'hc-status hc-status-ok'; msg.style.textAlign = 'center';
+          setTimeout(function() { del = false; file.classList.remove('deleted'); trash.classList.remove('has-file'); msg.textContent = 'Click file to delete'; msg.className = 'hc-status'; msg.style.textAlign = 'center'; }, 2000);
+        });
+        var cartBtn = el.querySelector('#h2e2b'), cartC = el.querySelector('#h2e2c'), cart = 0;
+        cartBtn.addEventListener('click', function() { cart++; cartC.textContent = '🛒 ' + cart + ' item' + (cart !== 1 ? 's' : ''); });
+        var sBtn = el.querySelector('#h2e3b'), sSt = el.querySelector('#h2e3s');
+        sBtn.addEventListener('click', function() { sSt.textContent = '🔎 Searching...'; sSt.className = 'hc-status-err'; setTimeout(function() { sSt.textContent = '✅ 3 results found'; sSt.className = 'hc-status hc-status-ok'; setTimeout(function() { sSt.textContent = 'Click to search'; sSt.className = 'hc-status'; }, 1500); }, 800); });
+      }
+    },
+    {
+      num: 3,
+      name: 'User control and freedom',
+      desc: 'Users often choose system functions by mistake and will need a clearly marked \'emergency exit\' to leave the unwanted state without having to go through an extended dialogue.',
+      html: '<div class="hc-examples">' +
+        '<div class="hc-example"><span class="hc-example-label">Delete Items</span><div id="h3e1l"><div class="hc-list-item"><span>Item A</span><button class="hc-btn-sm" data-i="0">✕</button></div><div class="hc-list-item"><span>Item B</span><button class="hc-btn-sm" data-i="1">✕</button></div><div class="hc-list-item"><span>Item C</span><button class="hc-btn-sm" data-i="2">✕</button></div></div><button class="hc-btn-xs" id="h3e1r" style="margin-top:2px;">↺ Reset</button></div>' +
+        '<div class="hc-example"><span class="hc-example-label">Undo Action</span><div class="hc-flex"><button class="hc-btn-xs" id="h3e2a">⏪ Do something</button><button class="hc-btn-xs" id="h3e2u" disabled>↩ Undo</button><span class="hc-status" id="h3e2s">Ready</span></div></div>' +
+        '<div class="hc-example"><span class="hc-example-label">Navigation</span><div class="hc-flex"><button class="hc-btn-xs" id="h3e3b">◀ Back</button><button class="hc-btn-xs" id="h3e3f">Forward ▶</button><span class="hc-status" id="h3e3s">Page 1</span></div></div>' +
+        '</div>',
+      init: function(el) {
+        var items = ['Item A', 'Item B', 'Item C'], list = el.querySelector('#h3e1l'), reset = el.querySelector('#h3e1r');
+        function ri() {
+          list.innerHTML = items.map(function(n, i) { return n ? '<div class="hc-list-item"><span>' + n + '</span><button class="hc-btn-sm" data-i="' + i + '">✕</button></div>' : ''; }).join('');
+          list.querySelectorAll('.hc-btn-sm').forEach(function(b) { b.addEventListener('click', function() { items[parseInt(b.getAttribute('data-i'))] = null; ri(); }); });
+        }
+        ri(); reset.addEventListener('click', function() { items = ['Item A', 'Item B', 'Item C']; ri(); });
+        var act = el.querySelector('#h3e2a'), undo = el.querySelector('#h3e2u'), ust = el.querySelector('#h3e2s'), done = false;
+        act.addEventListener('click', function() { if (done) return; done = true; ust.textContent = '✅ Action done'; ust.className = 'hc-status hc-status-ok'; undo.disabled = false; });
+        undo.addEventListener('click', function() { if (!done) return; done = false; undo.disabled = true; ust.textContent = '↩ Undone'; ust.className = 'hc-status'; act.textContent = '⏪ Do something'; });
+        var back = el.querySelector('#h3e3b'), fwd = el.querySelector('#h3e3f'), pg = el.querySelector('#h3e3s'), page = 1;
+        back.addEventListener('click', function() { if (page > 1) { page--; pg.textContent = 'Page ' + page; } });
+        fwd.addEventListener('click', function() { if (page < 5) { page++; pg.textContent = 'Page ' + page; } });
+      }
+    },
+    {
+      num: 9,
+      name: 'Help users recognise, diagnose, and recover from errors',
+      desc: 'Error messages should be expressed in plain language (no codes), precisely indicate the problem, and constructively suggest a solution.',
+      html: '<div class="hc-examples">' +
+        '<div class="hc-example"><span class="hc-example-label">Email Validation</span><div class="hc-flex"><input class="hc-inp" id="h9e1i" placeholder="Enter your email" style="flex:1;font-size:0.7rem;"><button class="hc-btn" id="h9e1b" style="font-size:0.65rem;">Submit</button></div><div class="hc-status" id="h9e1s"></div></div>' +
+        '<div class="hc-example"><span class="hc-example-label">Password Feedback</span><input class="hc-inp" id="h9e2i" placeholder="Type a password..." style="font-size:0.7rem;"><div class="hc-status" id="h9e2s" style="margin-top:2px;">Min 8 chars, 1 number</div></div>' +
+        '<div class="hc-example"><span class="hc-example-label">Missing Fields</span><div id="h9e3"><div class="hc-flex" style="margin-bottom:2px;"><span style="font-size:0.7rem;color:#374151;min-width:50px;">Name:</span><input class="hc-inp" id="h9e3n" placeholder="Required" style="font-size:0.7rem;flex:1;"></div><div class="hc-flex"><span style="font-size:0.7rem;color:#374151;min-width:50px;">Email:</span><input class="hc-inp" id="h9e3e" placeholder="Required" style="font-size:0.7rem;flex:1;"></div><button class="hc-btn-xs" id="h9e3b" style="margin-top:3px;">Submit</button><div class="hc-status" id="h9e3s"></div></div></div>' +
+        '</div>',
+      init: function(el) {
+        var inp = el.querySelector('#h9e1i'), btn = el.querySelector('#h9e1b'), st = el.querySelector('#h9e1s');
+        btn.addEventListener('click', function() {
+          var v = inp.value.trim();
+          if (!v) { st.textContent = '⚠️ Please enter an email address.'; st.className = 'hc-status-err'; inp.focus(); return; }
+          if (v.indexOf('@') === -1) { st.textContent = '⚠️ Missing "@". Try name@example.com'; st.className = 'hc-status-err'; inp.focus(); return; }
+          if (v.indexOf('.') === -1 || v.lastIndexOf('.') < v.indexOf('@')) { st.textContent = '⚠️ Domain looks incomplete. Add .com or .co.nz'; st.className = 'hc-status-err'; inp.focus(); return; }
+          st.textContent = '✅ Confirmation sent to ' + v; st.className = 'hc-status hc-status-ok'; inp.value = '';
+        });
+        var pw = el.querySelector('#h9e2i'), pws = el.querySelector('#h9e2s');
+        pw.addEventListener('input', function() {
+          var v = pw.value, ok = v.length >= 8 && /\d/.test(v);
+          if (!v) { pws.textContent = 'Min 8 chars, 1 number'; pws.className = 'hc-status'; }
+          else if (ok) { pws.textContent = '✅ Strong password'; pws.className = 'hc-status hc-status-ok'; }
+          else if (v.length < 8 && !/\d/.test(v)) { pws.textContent = '⚠️ Too short and needs a number'; pws.className = 'hc-status-err'; }
+          else if (v.length < 8) { pws.textContent = '⚠️ Need at least 8 characters'; pws.className = 'hc-status-err'; }
+          else { pws.textContent = '⚠️ Need at least 1 number'; pws.className = 'hc-status-err'; }
+        });
+        var ni = el.querySelector('#h9e3n'), ei = el.querySelector('#h9e3e'), sb = el.querySelector('#h9e3b'), ss = el.querySelector('#h9e3s');
+        sb.addEventListener('click', function() {
+          var errs = [];
+          if (!ni.value.trim()) { ni.style.borderColor = '#ef4444'; errs.push('Name is required'); } else ni.style.borderColor = '';
+          if (!ei.value.trim()) { ei.style.borderColor = '#ef4444'; errs.push('Email is required'); } else ei.style.borderColor = '';
+          if (errs.length) { ss.textContent = '⚠️ ' + errs.join(', ') + '.'; ss.className = 'hc-status-err'; } else { ss.textContent = '✅ Form submitted!'; ss.className = 'hc-status hc-status-ok'; ni.value = ''; ei.value = ''; }
+        });
+      }
+    }
+  ];
+
+  function initGallery() {
+    var html = '';
+    for (var i = 0; i < heuristics.length; i++) {
+      var h = heuristics[i];
+      html += '<div class="hc-card">'
+        + '<div class="hc-head"><span class="hc-num">' + h.num + '</span><span class="hc-name">' + h.name + '</span></div>'
+        + '<p class="hc-desc">' + h.desc + '</p>'
+        + '<div class="hc-demo" id="hcDemo' + h.num + '">' + h.html + '</div>'
+        + '</div>';
+    }
+    grid.innerHTML = html;
+    for (var j = 0; j < heuristics.length; j++) {
+      var demoEl = document.getElementById('hcDemo' + heuristics[j].num);
+      if (demoEl && heuristics[j].init) {
+        heuristics[j].init(demoEl);
+      }
+    }
+  }
+
+  initGallery();
+})();
+</script>
+</body>
+</html>
